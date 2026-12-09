@@ -216,9 +216,9 @@ export const Header: React.FC = () => {
                 Contact Us
               </Link>
               <div className="flex flex-col gap-1 text-[10px] text-white/50 font-poppins tracking-tight">
-                <span>EMAIL: info@imaxtelintl.ae</span>
-                <span>WEBSITE: www.imaxtelintl.ae</span>
-                <span>© {new Date().getFullYear()} Imaxtel Goods Wholesalers Co. LLC. All rights reserved.</span>
+                <span>EMAIL: info@imaxtelintl.com</span>
+                <span>WEBSITE: www.imaxtelintl.com</span>
+                <span>© {new Date().getFullYear()} Imaxtel Intl General Trading Co. W.L.L. All rights reserved.</span>
               </div>
             </div>
           </motion.div>

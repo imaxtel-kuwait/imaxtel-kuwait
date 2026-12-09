@@ -16,28 +16,37 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: "IMAXTEL GOODS WHOLESALERS CO. L.L.C | FMCG Import & Distribution UAE & GCC",
-    template: "%s | IMAXTEL GOODS WHOLESALERS CO. L.L.C"
+    default: "Imaxtel Intl General Trading Co. W.L.L | FMCG Import & Distribution Kuwait | Operating in Kuwait & Dubai UAE",
+    template: "%s | Imaxtel Intl General Trading Co. W.L.L"
   },
-  description: "IMAXTEL GOODS WHOLESALERS CO. L.L.C is a premier FMCG import, wholesale distribution, and retail group operating across UAE & Kuwait (GCC). Sourcing premium food, beverages, rice, and household products.",
+  description: "Imaxtel Intl General Trading Co. W.L.L is a premier Kuwait-based FMCG import, wholesale distribution, and retail company operating in Kuwait and Dubai, UAE. Sourcing premium food, beverages, basmati rice, and household goods.",
   keywords: [
-    "IMAxtel UAE",
-    "IMAxtel Kuwait",
-    "IMAXTEL GOODS WHOLESALERS CO. L.L.C",
-    "FMCG Import Dubai",
-    "Wholesale Distribution UAE",
-    "Goods Wholesalers Dubai",
-    "Burj Nahar Mall Dubai",
+    "Imaxtel Kuwait",
+    "Imaxtel Intl General Trading Co. W.L.L",
+    "Imaxtel International Kuwait",
+    "FMCG Import Kuwait",
+    "Wholesale Distribution Kuwait",
+    "Food Stuff Wholesale Kuwait",
+    "Shuwaikh Industrial Area Food Wholesale",
     "Al Zibin Complex Salmiya Kuwait",
-    "Rice Importers UAE",
-    "Malabar Food Stuff",
-    "Manila Supermarket UAE",
-    "IMAXCLEAN Household",
-    "Logistics & SCM UAE & GCC"
+    "Salmiya Kuwait FMCG",
+    "Imaxtel Dubai UAE",
+    "IMAXTEL GOODS WHOLESALERS CO. L.L.C",
+    "Burj Nahar Mall Dubai",
+    "Rice Importers Kuwait",
+    "Malabar Food Stuff Kuwait",
+    "Manila Supermarket Kuwait Farwaniya",
+    "IMAXCLEAN Kuwait",
+    "Logistics & SCM Kuwait GCC"
   ],
-  metadataBase: new URL("https://www.imaxtelglobal.ae"),
+  metadataBase: new URL("https://imaxtelintl.com"),
   alternates: {
-    canonical: "/"
+    canonical: "https://imaxtelintl.com",
+    languages: {
+      "en-KW": "https://imaxtelintl.com",
+      "ar-KW": "https://imaxtelintl.com",
+      "x-default": "https://imaxtelintl.com"
+    }
   },
   icons: {
     icon: "/favicon.ico",
@@ -46,25 +55,25 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "IMAXTEL GOODS WHOLESALERS CO. L.L.C UAE & GCC | FMCG Leader",
-    description: "Connecting global sourcing with UAE & GCC distribution networks. Discover our divisions: IMAxtel Import & Distribution, Malabar Food Stuff, Manila Supermarket, and IMAXCLEAN.",
-    url: "https://www.imaxtelglobal.ae",
-    siteName: "IMAxtel Group UAE & GCC",
-    locale: "en_AE",
+    title: "Imaxtel Intl General Trading Co. W.L.L | FMCG Leader Kuwait & Dubai UAE",
+    description: "Connecting global sourcing with Kuwait & GCC distribution networks. Headquartered in Salmiya, Kuwait, with corporate operations in Dubai, UAE. Discover our divisions: Malabar Food Stuff, Manila Supermarket, and IMAXCLEAN.",
+    url: "https://imaxtelintl.com",
+    siteName: "Imaxtel Intl General Trading Co. W.L.L Kuwait",
+    locale: "en_KW",
     type: "website",
     images: [
       {
         url: "/assets/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "IMAXTEL GOODS WHOLESALERS CO. L.L.C UAE & GCC"
+        alt: "Imaxtel Intl General Trading Co. W.L.L Kuwait & Dubai UAE"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "IMAXTEL GOODS WHOLESALERS CO. L.L.C UAE & GCC",
-    description: "Leading FMCG import, wholesale distribution, and retail group in the UAE & GCC.",
+    title: "Imaxtel Intl General Trading Co. W.L.L Kuwait & Dubai UAE",
+    description: "Leading FMCG import, wholesale distribution, and retail group in Kuwait with operations in Dubai UAE.",
     images: ["/assets/images/og-image.jpg"]
   },
   robots: {
@@ -87,45 +96,60 @@ export default function RootLayout({
 }) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "IMAXTEL GOODS WHOLESALERS CO. L.L.C",
-    "alternateName": "IMAxtel Group UAE & GCC",
-    "url": "https://www.imaxtelglobal.ae",
-    "logo": "https://www.imaxtelglobal.ae/imaxtellogo.png",
-    "description": "Premier FMCG import, wholesale distribution, and retail business group operating in Dubai, UAE and Salmiya, Kuwait.",
+    "@type": ["Organization", "WholesaleStore"],
+    "name": "Imaxtel Intl General Trading Co. W.L.L",
+    "alternateName": [
+      "IMAxtel Kuwait",
+      "Imaxtel International",
+      "IMAXTEL GOODS WHOLESALERS CO. L.L.C (Dubai)"
+    ],
+    "url": "https://imaxtelintl.com",
+    "logo": "https://imaxtelintl.com/imaxtellogo.png",
+    "description": "Premier FMCG import, wholesale distribution, and retail business group based in Salmiya, Kuwait, with active commercial operations in Dubai, UAE.",
     "address": [
-      {
-        "@type": "PostalAddress",
-        "addressCountry": "AE",
-        "addressLocality": "Dubai",
-        "streetAddress": "Muteena Street, Burj Nahar Mall, M2 Floor, Office No. A30"
-      },
       {
         "@type": "PostalAddress",
         "addressCountry": "KW",
         "addressLocality": "Salmiya",
-        "streetAddress": "Office No-6, 2nd Floor, Al Zibin Complex, Salem Al Mubraak Street, Block 9"
+        "streetAddress": "Office No. 6, 2nd Floor, Al Zibin Complex, Salem Al Mubarak Street, Block 9",
+        "name": "Kuwait Corporate Headquarters"
+      },
+      {
+        "@type": "PostalAddress",
+        "addressCountry": "AE",
+        "addressLocality": "Dubai",
+        "streetAddress": "Muteena Street, Burj Nahar Mall, M2 Floor, Office No. A30",
+        "name": "Dubai (UAE) Corporate Operations"
       }
     ],
     "contactPoint": [
       {
         "@type": "ContactPoint",
-        "contactType": "general inquiries",
-        "email": "info@imaxtelintl.ae",
+        "contactType": "Kuwait Desk & Wholesale Orders",
+        "email": "info@imaxtelintl.com",
+        "telephone": "+96555859557",
+        "areaServed": ["KW", "GCC"],
+        "availableLanguage": ["English", "Arabic"]
+      },
+      {
+        "@type": "ContactPoint",
+        "contactType": "Dubai & UAE Trade Desk",
+        "email": "info@imaxtelintl.com",
         "telephone": "+971588179166",
-        "areaServed": ["AE", "KW", "GCC"],
+        "areaServed": ["AE", "GCC"],
         "availableLanguage": ["English", "Arabic"]
       },
       {
         "@type": "ContactPoint",
         "contactType": "careers & HR",
-        "email": "hr@imaxtelintl.ae",
-        "areaServed": ["AE", "KW", "GCC"],
+        "email": "hr@imaxtelintl.com",
+        "telephone": "+96599738186",
+        "areaServed": ["KW", "AE", "GCC"],
         "availableLanguage": ["English", "Arabic"]
       }
     ],
     "sameAs": [
-      "https://www.imaxtelglobal.ae"
+      "https://imaxtelintl.com"
     ]
   };
 

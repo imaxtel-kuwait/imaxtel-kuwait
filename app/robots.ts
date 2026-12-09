@@ -6,6 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://www.imaxtelglobal.ae/sitemap.xml",
+    sitemap: "https://imaxtelintl.com/sitemap.xml",
+    host: "https://imaxtelintl.com",
   };
 }

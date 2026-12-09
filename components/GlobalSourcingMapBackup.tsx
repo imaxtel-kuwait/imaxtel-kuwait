@@ -70,8 +70,8 @@ export const GlobalSourcingMapBackup: React.FC = () => {
         {/* Active Sourcing Nodes (Pins) */}
         {[
           { name: "Poland", x: 170, y: 85, delay: 0.3 },
-          { name: "Kuwait", x: 230, y: 160, delay: 0.45 },
-          { name: "UAE (HQ)", x: 245, y: 168, delay: 1.2, isHub: true },
+          { name: "Kuwait (HQ)", x: 230, y: 160, delay: 1.2, isHub: true },
+          { name: "Dubai (UAE)", x: 245, y: 168, delay: 0.45 },
           { name: "India", x: 330, y: 165, delay: 0.6 },
           { name: "Thailand", x: 400, y: 190, delay: 0.75 },
           { name: "Vietnam", x: 430, y: 180, delay: 0.9 },
@@ -121,7 +121,7 @@ export const GlobalSourcingMapBackup: React.FC = () => {
            Global Sourcing Infrastructure 
         </span>
         <span className="text-[9px] font-mono text-white/50 mt-1 uppercase tracking-wider leading-relaxed">
-          Active Countries: UAE / Poland / Philippines / India / Thailand / Vietnam
+          Active Hubs &amp; Countries: Kuwait (HQ) / Dubai (UAE) / Poland / Philippines / India / Thailand / Vietnam
         </span>
       </div>
     </div>

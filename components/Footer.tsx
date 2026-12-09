@@ -136,18 +136,18 @@ export const Footer: React.FC = () => {
           <div className="flex flex-col gap-4">
             <div>
               <span className="text-[10px] text-primary font-poppins uppercase block mb-1">
-                UAE Corporate HQ
+                Kuwait Headquarters
               </span>
               <p className="text-xs text-white/70 leading-relaxed font-poppins">
-                {companyData.contact.address.join(", ")}
+                {companyData.contact.kuwaitAddress.join(", ")}
               </p>
             </div>
             <div>
               <span className="text-[10px] text-primary font-poppins uppercase block mb-1">
-                Kuwait Regional Office
+                Dubai (UAE) Operations
               </span>
               <p className="text-xs text-white/70 leading-relaxed font-poppins">
-                {companyData.contact.kuwaitAddress.join(", ")}
+                {companyData.contact.dubaiAddress?.join(", ") || "Burj Nahar Mall, Muteena St, M2 Floor, Office No. A30, Dubai, UAE"}
               </p>
             </div>
             <div className="flex flex-col gap-2">

@@ -34,6 +34,7 @@ export interface CompanyInfo {
   contact: {
     address: string[];
     kuwaitAddress: string[];
+    dubaiAddress: string[];
     phones: string[];
     emails: string[];
     infoEmail: string;
@@ -43,12 +44,12 @@ export interface CompanyInfo {
 }
 
 export const companyData: CompanyInfo = {
-  name: "IMAXTEL GOODS WHOLESALERS CO. L.L.C",
-  tagline: "Connecting Global Products with UAE & Regional Markets",
+  name: "Imaxtel Intl General Trading Co. W.L.L",
+  tagline: "Connecting Global Products with Kuwait & Regional Markets",
   established: "2010",
-  description: "IMAxtel Goods Wholesalers Co. L.L.C is a premier FMCG business group in the UAE & GCC specializing in the import, global sourcing, and regional distribution of high-quality Fast-Moving Consumer Goods. Sourcing directly from international hubs, we connect global suppliers with UAE and GCC markets through structured wholesale, retail, and logistics networks.",
-  mission: "To source premium products from trusted global suppliers and distribute them efficiently through a robust supply network across the UAE and GCC, maintaining the highest standards of quality, reliability, and client satisfaction.",
-  vision: "To become a leading global trading company in the FMCG sector based out of the UAE & GCC, recognized for delivering top-tier consumer products, dependable supply chain services, and innovative distribution solutions.",
+  description: "Imaxtel Intl General Trading Co. W.L.L is a premier Kuwait-based FMCG business group specializing in the import, global sourcing, and regional distribution of high-quality Fast-Moving Consumer Goods. Headquartered in Salmiya, Kuwait, and operating active commercial operations in Dubai, UAE, we connect leading international suppliers with Kuwait and GCC markets through structured wholesale, retail, and logistics networks.",
+  mission: "To source premium products from trusted global suppliers and distribute them efficiently through a robust supply network across Kuwait and the wider GCC, backed by our operating hubs in Kuwait and Dubai, while maintaining the highest standards of quality, reliability, and client satisfaction.",
+  vision: "To become Kuwait's premier general trading and distribution powerhouse in the FMCG sector, recognized across the GCC for delivering top-tier consumer products, dependable supply chain services, and innovative distribution solutions.",
   values: [
     {
       title: "Integrity",
@@ -71,7 +72,7 @@ export const companyData: CompanyInfo = {
     {
       label: "Grocery (DTS)",
       value: "3,000+",
-      description: "Neighbourhood grocery stores and retail outlets supplied with essential goods.",
+      description: "Neighbourhood grocery stores and retail outlets supplied with essential goods across Kuwait.",
       universe: 3000,
       coverage: 1750,
       coveragePercent: "58%"
@@ -79,7 +80,7 @@ export const companyData: CompanyInfo = {
     {
       label: "Hypermarkets (OT)",
       value: "50",
-      description: "Large-scale modern trade hypermarkets with structured shelf listings.",
+      description: "Large-scale modern trade hypermarkets with structured shelf listings in Kuwait & GCC.",
       universe: 50,
       coverage: 24,
       coveragePercent: "48%"
@@ -95,7 +96,7 @@ export const companyData: CompanyInfo = {
     {
       label: "Supermarkets (FS)",
       value: "150",
-      description: "Cooperative societies and local retail supermarkets with high consumer traffic.",
+      description: "Cooperative societies and local retail supermarkets with high consumer traffic across Kuwait.",
       universe: 150,
       coverage: 83,
       coveragePercent: "55%"
@@ -103,7 +104,7 @@ export const companyData: CompanyInfo = {
     {
       label: "Wholesale (WS)",
       value: "20",
-      description: "Major wholesale hubs and trade distributors handling bulk quantities.",
+      description: "Major wholesale hubs and trade distributors handling bulk quantities in Shuwaikh and beyond.",
       universe: 20,
       coverage: 20,
       coveragePercent: "100%"
@@ -111,51 +112,58 @@ export const companyData: CompanyInfo = {
   ],
   offices: [
     {
-      id: "uae-hq",
-      name: "UAE Corporate Headquarters",
-      country: "United Arab Emirates",
+      id: "kuwait-hq",
+      name: "Kuwait Corporate Headquarters",
+      country: "Kuwait",
       isHeadquarters: true,
       address: [
-        "Muteena Street, Burj Nahar Mall",
-        "M2 Floor, Office No. A30",
-        "Dubai, United Arab Emirates"
-      ],
-      mapUrl: "https://maps.google.com/?q=Burj+Nahar+Mall+Muteena+Street+Dubai+UAE"
-    },
-    {
-      id: "kuwait-office",
-      name: "Kuwait Regional Office",
-      country: "Kuwait",
-      isHeadquarters: false,
-      address: [
-        "Office No-6, 2nd Floor, Al Zibin Complex",
-        "Salem Al Mubraak Street, Block 9",
+        "Office No. 6, 2nd Floor, Al Zibin Complex",
+        "Salem Al Mubarak Street, Block 9",
         "Salmiya, Kuwait"
       ],
       mapUrl: "https://maps.google.com/?q=Al+Zibin+Complex+Salem+Al+Mubarak+Street+Salmiya+Kuwait"
+    },
+    {
+      id: "dubai-office",
+      name: "Dubai (UAE) Corporate Operations",
+      country: "United Arab Emirates",
+      isHeadquarters: false,
+      address: [
+        "Muteena Street, Burj Nahar Mall",
+        "M2 Floor, Office No. A30",
+        "Deira, Dubai, United Arab Emirates"
+      ],
+      mapUrl: "https://maps.google.com/?q=Burj+Nahar+Mall+Muteena+Street+Dubai+UAE"
     }
   ],
   contact: {
     address: [
-      "Muteena Street, Burj Nahar Mall",
-      "M2 Floor, Office No. A30",
-      "Dubai, United Arab Emirates"
-    ],
-    kuwaitAddress: [
-      "Office No-6, 2nd Floor, Al Zibin Complex",
-      "Salem Al Mubraak Street, Block 9",
+      "Office No. 6, 2nd Floor, Al Zibin Complex",
+      "Salem Al Mubarak Street, Block 9",
       "Salmiya, Kuwait"
     ],
+    kuwaitAddress: [
+      "Office No. 6, 2nd Floor, Al Zibin Complex",
+      "Salem Al Mubarak Street, Block 9",
+      "Salmiya, Kuwait"
+    ],
+    dubaiAddress: [
+      "Muteena Street, Burj Nahar Mall",
+      "M2 Floor, Office No. A30",
+      "Deira, Dubai, United Arab Emirates"
+    ],
     phones: [
-      "+971 588 179166",
-      "+971 043 381870"
+      "+965 99738186",
+      "+965 60316465",
+      "+971 043 381870",
+      "+971 588 179166"
     ],
     emails: [
-      "info@imaxtelintl.ae",
-      "hr@imaxtelintl.ae"
+      "procurement@imaxtelintl.com",
+      "operations@imaxtelintl.com"
     ],
-    infoEmail: "info@imaxtelintl.ae",
-    careersEmail: "hr@imaxtelintl.ae",
-    website: "www.imaxtelintl.ae"
+    infoEmail: "procurement@imaxtelintl.com",
+    careersEmail: "operations@imaxtelintl.com",
+    website: "https://imaxtelintl.com"
   }
 };

@@ -499,7 +499,7 @@ export default function HomePage() {
               variants={profileItemVariants}
               className="text-2xl xs:text-3xl md:text-4xl lg:text-5xl font-poppins font-bold tracking-tight text-deep-charcoal leading-[1.18] sm:leading-[1.15] mb-3 sm:mb-4 relative z-10"
             >
-              UAE&apos;s Premier FMCG &amp; Sourcing Gateway
+              Kuwait&apos;s Premier FMCG &amp; Sourcing Gateway
             </motion.h3>
 
             {/* Subtle brand-colored line / rule under the heading */}
@@ -520,7 +520,7 @@ export default function HomePage() {
               variants={profileItemVariants}
               className="text-xs sm:text-sm font-poppins font-normal text-deep-charcoal/80 leading-[1.65] mb-4 sm:mb-6 relative z-10"
             >
-              IMAxtel Goods Wholesalers Co. L.L.C is a premier FMCG business group based in Dubai, United Arab Emirates, established in 2010. We specialize in the import, global sourcing, and regional distribution of high-quality consumer goods from around the globe. Our mission is to bring premium products to consumers and businesses, ensuring satisfaction and reliability at every stage.
+              Imaxtel Intl General Trading Co. W.L.L is a premier Kuwait-based FMCG trading, import, and wholesale distribution company, established with strong regional roots and international direct-sourcing infrastructure. Headquartered in Salmiya, Kuwait, with active corporate operations in Dubai, UAE, we specialize in importing, wholesaling, and distributing high-quality consumer food, beverages, and household essentials.
             </motion.p>
             
             <motion.p 
@@ -531,7 +531,7 @@ export default function HomePage() {
               variants={profileItemVariants}
               className="text-xs sm:text-sm font-poppins font-normal text-deep-charcoal/80 leading-[1.65] relative z-10"
             >
-              With extensive industry experience, IMAxtel has grown to become a trusted leader in the FMCG sector across the UAE and GCC region. We have built a robust supply chain and an extensive portfolio of products. Our commitment to quality and customer satisfaction drives everything we do.
+              With extensive industry experience, Imaxtel has grown to become a trusted leader in the FMCG sector across Kuwait and the wider GCC region. Backed by dedicated wholesale logistics in Shuwaikh, direct retail footprints in Farwaniya and Salmiya, and our operating trade branch in Dubai, we ensure strict international quality, swift transit, and dependable supply continuity for all our partners.
             </motion.p>
 
             {/* Micro-animated stats callouts */}
@@ -918,46 +918,16 @@ export default function HomePage() {
             Direct Corporate Inquiries
           </h2>
           <p className="text-xs sm:text-sm font-poppins text-deep-charcoal/70 max-w-2xl leading-relaxed break-words">
-            IMAxtel Goods Wholesalers Co. L.L.C welcomes inquiries from global suppliers, UAE retail networks, and bulk wholesale partners. Connect directly with our administration and trade desk at Burj Nahar Mall, Dubai.
+            Imaxtel Intl General Trading Co. W.L.L welcomes inquiries from global suppliers, Kuwait retail networks, hospitality clients, and bulk wholesale partners. Operating across Kuwait with established regional operations in Dubai (UAE).
           </p>
         </div>
 
         {/* Structured 4-Column Contact Details Grid */}
         <div className="max-w-7xl mx-auto px-4 xs:px-6 md:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-10 sm:mb-12 w-full font-poppins">
           
-          {/* Card 1: UAE Corporate Headquarters */}
+          {/* Card 1: Kuwait Corporate Headquarters */}
           <motion.div
             custom={0}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={contactCardVariants}
-            whileHover={{ y: -3, scale: 1.015 }}
-            className="group flex gap-3.5 sm:gap-4 items-start p-5 sm:p-6 bg-white border border-slate-200/80 border-l-4 border-l-primary rounded-2xl transition-all duration-300 shadow-sm hover:shadow-xl hover:border-primary/40 cursor-default w-full min-w-0 max-w-full overflow-hidden"
-          >
-            <div className="flex items-center justify-center w-10 h-10 border border-primary/20 bg-primary/5 text-primary shrink-0 rounded-xl transition-all duration-300 group-hover:scale-105">
-              <MapPin size={18} strokeWidth={2} />
-            </div>
-            <div className="flex flex-col min-w-0 max-w-full overflow-hidden">
-              <span className="font-poppins font-medium uppercase tracking-[0.15em] text-[11px] text-primary mb-1.5 truncate">UAE Corporate HQ</span>
-              <a 
-                href="https://maps.google.com/?q=Burj+Nahar+Mall+Muteena+Street+Dubai+UAE" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="hover:text-primary transition-colors duration-300 group/link min-w-0 max-w-full overflow-hidden"
-              >
-                <address className="text-xs sm:text-sm text-deep-charcoal/80 not-italic font-normal leading-relaxed group-hover/link:underline break-words min-w-0 max-w-full">
-                  {companyData.contact.address.map((line, idx) => (
-                    <span key={idx} className="block break-words">{line}</span>
-                  ))}
-                </address>
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Card 2: Kuwait Regional Office */}
-          <motion.div
-            custom={1}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
@@ -969,7 +939,7 @@ export default function HomePage() {
               <Building2 size={18} strokeWidth={2} />
             </div>
             <div className="flex flex-col min-w-0 max-w-full overflow-hidden">
-              <span className="font-poppins font-medium uppercase tracking-[0.15em] text-[11px] text-primary mb-1.5 truncate">Kuwait Office</span>
+              <span className="font-poppins font-medium uppercase tracking-[0.15em] text-[11px] text-primary mb-1.5 truncate">Kuwait HQ</span>
               <a 
                 href="https://maps.google.com/?q=Al+Zibin+Complex+Salem+Al+Mubarak+Street+Salmiya+Kuwait" 
                 target="_blank" 
@@ -978,6 +948,36 @@ export default function HomePage() {
               >
                 <address className="text-xs sm:text-sm text-deep-charcoal/80 not-italic font-normal leading-relaxed group-hover/link:underline break-words min-w-0 max-w-full">
                   {companyData.contact.kuwaitAddress.map((line, idx) => (
+                    <span key={idx} className="block break-words">{line}</span>
+                  ))}
+                </address>
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Card 2: Dubai (UAE) Corporate Operations */}
+          <motion.div
+            custom={1}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={contactCardVariants}
+            whileHover={{ y: -3, scale: 1.015 }}
+            className="group flex gap-3.5 sm:gap-4 items-start p-5 sm:p-6 bg-white border border-slate-200/80 border-l-4 border-l-primary rounded-2xl transition-all duration-300 shadow-sm hover:shadow-xl hover:border-primary/40 cursor-default w-full min-w-0 max-w-full overflow-hidden"
+          >
+            <div className="flex items-center justify-center w-10 h-10 border border-primary/20 bg-primary/5 text-primary shrink-0 rounded-xl transition-all duration-300 group-hover:scale-105">
+              <MapPin size={18} strokeWidth={2} />
+            </div>
+            <div className="flex flex-col min-w-0 max-w-full overflow-hidden">
+              <span className="font-poppins font-medium uppercase tracking-[0.15em] text-[11px] text-primary mb-1.5 truncate">Dubai (UAE) Operations</span>
+              <a 
+                href="https://maps.google.com/?q=Burj+Nahar+Mall+Muteena+Street+Dubai+UAE" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hover:text-primary transition-colors duration-300 group/link min-w-0 max-w-full overflow-hidden"
+              >
+                <address className="text-xs sm:text-sm text-deep-charcoal/80 not-italic font-normal leading-relaxed group-hover/link:underline break-words min-w-0 max-w-full">
+                  {(companyData.contact.dubaiAddress || companyData.contact.address).map((line, idx) => (
                     <span key={idx} className="block break-words">{line}</span>
                   ))}
                 </address>
