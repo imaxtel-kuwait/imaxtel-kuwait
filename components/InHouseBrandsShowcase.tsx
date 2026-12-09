@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, Variants } from "framer-motion";
 import { inHouseBrandsData, InHouseBrand } from "@/data/inhouseBrands";
 
@@ -79,10 +80,13 @@ export const InHouseBrandsShowcase: React.FC = () => {
             >
               {/* Logo Display Container */}
               <div className="relative w-full h-24 xs:h-28 sm:h-32 flex items-center justify-center p-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={brand.logo}
                   alt={`${brand.name} Logo`}
+                  width={240}
+                  height={128}
+                  loading="lazy"
+                  sizes="(max-width: 640px) 220px, 240px"
                   className={`max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] drop-shadow-sm ${
                     isActive ? "scale-108" : "scale-100"
                   }`}

@@ -2,14 +2,26 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import dynamic from "next/dynamic";
 import { companyData } from "@/data/company";
 import { partnerBrands } from "@/data/brands";
 import { PlaceholderImage } from "@/components/Placeholder";
-import { InteractiveEcosystem } from "@/components/InteractiveEcosystem";
-import { GlobalSourcingMap } from "@/components/GlobalSourcingMap";
-import { InHouseBrandsShowcase } from "@/components/InHouseBrandsShowcase";
 import { motion, Variants } from "framer-motion";
-import { ArrowRight, Globe, Layers, MapPin, Phone, Mail, Clock, Truck, ShoppingBag, Building2 } from "lucide-react";
+import { ArrowRight, Globe, Layers, MapPin, Phone, Mail, Truck, ShoppingBag, Building2 } from "lucide-react";
+
+const InteractiveEcosystem = dynamic(
+  () => import("@/components/InteractiveEcosystem").then((m) => m.InteractiveEcosystem),
+  { ssr: true }
+);
+const GlobalSourcingMap = dynamic(
+  () => import("@/components/GlobalSourcingMap").then((m) => m.GlobalSourcingMap),
+  { ssr: true }
+);
+const InHouseBrandsShowcase = dynamic(
+  () => import("@/components/InHouseBrandsShowcase").then((m) => m.InHouseBrandsShowcase),
+  { ssr: true }
+);
 
 const Counter = ({ 
   end, 
@@ -200,21 +212,6 @@ export default function HomePage() {
             variants={heroStaggerContainer}
             className="col-span-12 lg:col-span-8 flex flex-col items-start"
           >
-            {/* <motion.h1 
-              className="text-[2.1rem] xs:text-[2.35rem] sm:text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-white leading-[1.28] xs:leading-[1.24] sm:leading-[1.12] mb-7 xs:mb-9 sm:mb-10 max-w-4xl font-poppins"
-            >
-              <motion.span variants={itemVariants} className="block">
-                Connecting Global Products
-              </motion.span>
-              <motion.span 
-                variants={itemVariants}
-                className="text-primary font-semibold relative block sm:inline-block mt-3.5 xs:mt-4 sm:mt-2"
-              >
-                with Regional Markets.
-                <span className="absolute -bottom-1 sm:bottom-1 left-0 right-0 h-[2.5px] sm:h-[3px] bg-primary/40 rounded-full" />
-              </motion.span>
-            </motion.h1> */}
-
             <motion.h1
   className="text-[2.1rem] xs:text-[2.35rem] sm:text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-white leading-[1.28] xs:leading-[1.24] sm:leading-[1.12] mb-8 xs:mb-10 sm:mb-10 max-w-4xl font-poppins"
 >
@@ -278,16 +275,6 @@ export default function HomePage() {
               variants={itemVariants}
               className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto mt-2 sm:mt-0"
             >
-              {/* <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={{ duration: 0.25, ease: "easeOut" }} className="w-full sm:w-auto">
-                <Link
-                  href="#contact"
-                  className="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center text-center gap-3 px-8 py-3.5 sm:py-4 bg-primary hover:bg-[#008CC9] active:bg-[#0077B3] text-white text-xs font-poppins font-semibold tracking-[0.2em] uppercase transition-all duration-300 border border-primary shadow-lg shadow-primary/10 hover:shadow-primary/25 cursor-pointer rounded-none"
-                >
-                  <span>Contact Us</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </motion.div> */}
-
               <motion.div
   whileHover={{ y: -3 }}
   whileTap={{ scale: 0.97 }}
@@ -296,13 +283,13 @@ export default function HomePage() {
 >
   <Link
     href="#contact"
-    className="group relative w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-3 px-9 py-4 bg-primary text-white text-xs font-poppins font-semibold tracking-[0.2em] uppercase overflow-hidden rounded-full border border-primary/80 shadow-[0_8px_24px_-8px_rgba(0,150,214,0.55)] transition-shadow duration-300 hover:shadow-[0_10px_32px_-6px_rgba(0,150,214,0.7)] cursor-pointer"
+    className="group relative w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-3 px-9 py-4 bg-[#0077B3] text-white text-xs font-poppins font-semibold tracking-[0.2em] uppercase overflow-hidden rounded-full border border-primary/80 shadow-[0_8px_24px_-8px_rgba(0,150,214,0.55)] transition-shadow duration-300 hover:shadow-[0_10px_32px_-6px_rgba(0,150,214,0.7)] cursor-pointer"
   >
     {/* Sweep highlight on hover */}
     <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:translate-x-full transition-transform duration-700 ease-out" />
 
     {/* Fill shift on hover/active */}
-    <span className="absolute inset-0 bg-[#008CC9] scale-x-0 origin-left group-hover:scale-x-100 group-active:bg-[#0077B3] transition-transform duration-300 ease-out -z-10" />
+    <span className="absolute inset-0 bg-[#006699] scale-x-0 origin-left group-hover:scale-x-100 group-active:bg-[#005580] transition-transform duration-300 ease-out -z-10" />
 
     <span className="relative z-10">Contact Us</span>
     <ArrowRight
@@ -675,28 +662,28 @@ export default function HomePage() {
                 name: "Food & Beverages", 
                 category: "FMCG Import",
                 desc: "Snacks, grains, and specialty imports.", 
-                image: "/assets/images/products/food-beverages.jpeg" 
+                image: "/assets/images/products/food-beverages.webp" 
               },
               { 
                 id: "product-personal-care", 
                 name: "Personal Care", 
                 category: "Beauty & Care",
                 desc: "Premium skincare and hygiene items.", 
-                image: "/assets/images/products/personal-care.jpeg" 
+                image: "/assets/images/products/personal-care.webp" 
               },
               { 
                 id: "product-household", 
                 name: "Household Products", 
                 category: "Home Care",
                 desc: "Dedicated cleaning supplies and homecare.", 
-                image: "/assets/images/products/household-products.jpeg" 
+                image: "/assets/images/products/household-products.webp" 
               },
               { 
                 id: "product-health-wellness", 
                 name: "Rice and Beverages", 
                 category: "Rice & Beverages",
                 desc: "Nutritional products and wellness items.", 
-                image: "/assets/images/products/health-wellness.jpeg" 
+                image: "/assets/images/products/health-wellness.webp" 
               }
             ].map((prod, index) => (
               <motion.div
@@ -712,11 +699,13 @@ export default function HomePage() {
               >
                 {/* 4:3 Image Container with Category Badge Overlay */}
                 <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={prod.image}
                     alt={prod.name}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   
                   {/* Category Pill Badge Overlay */}
@@ -877,10 +866,13 @@ export default function HomePage() {
               {/* First block iteration */}
               {partnerBrands.map((partner) => (
                 <div key={partner.id} className="h-12 sm:h-16 w-24 sm:w-32 shrink-0 flex items-center justify-center p-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={partner.logo}
                     alt={partner.name}
+                    width={128}
+                    height={64}
+                    loading="lazy"
+                    sizes="128px"
                     className="max-h-full max-w-full w-auto h-auto object-contain transition-all duration-300 hover:scale-110 opacity-85 hover:opacity-100"
                   />
                 </div>
@@ -888,10 +880,14 @@ export default function HomePage() {
               {/* Second duplicated block iteration to allow seamless horizontal loop */}
               {partnerBrands.map((partner) => (
                 <div key={`${partner.id}-dup`} className="h-12 sm:h-16 w-24 sm:w-32 shrink-0 flex items-center justify-center p-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={partner.logo}
-                    alt={partner.name}
+                    alt=""
+                    aria-hidden="true"
+                    width={128}
+                    height={64}
+                    loading="lazy"
+                    sizes="128px"
                     className="max-h-full max-w-full w-auto h-auto object-contain transition-all duration-300 hover:scale-110 opacity-85 hover:opacity-100"
                   />
                 </div>
@@ -1053,34 +1049,6 @@ export default function HomePage() {
           </motion.div>
 
         </div>
-
-        {/* Visual Map Embed Full-Width Container matching 7xl Grid */}
-        {/* <div className="max-w-7xl mx-auto px-4 xs:px-6 md:px-8 lg:px-12 w-full">
-          <div className="relative w-full h-[220px] sm:h-[280px] overflow-hidden border border-slate-200/80 rounded-2xl shadow-sm">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.2838159858737!2d55.3125219!3d25.2694119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5cd1a0a520e5%3A0x6b876bb062a4d334!2sBurj%20Nahar%20Mall%2C%20Deira%2C%20Dubai%2C%20UAE!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae" 
-              width="100%" 
-              height="100%" 
-              style={{ border: 0, filter: "grayscale(100%) contrast(1.1) opacity(0.85)" }} 
-              allowFullScreen={false} 
-              loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade" 
-              className="absolute inset-0 w-full h-full max-w-full"
-            />
-            <div className="absolute inset-0 pointer-events-none border border-primary/10" />
-            <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-sm border border-slate-200/80 px-4 py-2.5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 shadow-md max-w-full">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shrink-0" />
-                <span className="text-xs font-semibold text-deep-charcoal tracking-wide uppercase font-poppins">Dubai HQ: Burj Nahar Mall, Muteena St</span>
-              </div>
-              <span className="hidden sm:inline text-slate-300">|</span>
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-brand-green shrink-0" />
-                <span className="text-xs font-semibold text-deep-charcoal tracking-wide uppercase font-poppins">Kuwait Office: Al Zibin Complex, Salmiya</span>
-              </div>
-            </div>
-          </div>
-        </div> */}
       </section>
 
     </div>

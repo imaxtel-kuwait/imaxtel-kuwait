@@ -2,13 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { navItems } from "@/data/navigation";
 import { companyData } from "@/data/company";
 import { ArrowUp } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 
 export const Footer: React.FC = () => {
-  const [logoSrc, setLogoSrc] = useState<string>("/imaxtellogo-white.png");
+  const [logoSrc, setLogoSrc] = useState<string>("/imaxtellogo-white.webp");
 
   const handleLogoError = () => {
     setLogoSrc("");
@@ -70,10 +71,13 @@ export const Footer: React.FC = () => {
             <div className="flex items-center gap-3 mb-6">
               {logoSrc ? (
                 <div className="flex items-center justify-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/imaxtellogo-white.png"
+                  <Image
+                    src="/imaxtellogo-white.webp"
                     alt="IMAxtel Logo"
+                    width={160}
+                    height={89}
+                    loading="lazy"
+                    sizes="160px"
                     onError={handleLogoError}
                     className="h-8 md:h-15 w-auto object-contain"
                   />
@@ -93,14 +97,6 @@ export const Footer: React.FC = () => {
               A diversified FMCG ecosystem connecting premium global products with regional markets. Sourcing directly, distributing reliably.
             </p>
           </div>
-          
-          {/* Credibility Pill Badge */}
-          {/* <div className="mb-6 lg:mb-0">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-[10px] font-mono tracking-wider uppercase">
-              <MapPin size={12} className="text-primary shrink-0" />
-              <span>Kuwait-Based Operational Presence</span>
-            </div>
-          </div> */}
         </motion.div>
 
         {/* Navigation Column */}
@@ -108,9 +104,9 @@ export const Footer: React.FC = () => {
           variants={footerColumnVariants}
           className="col-span-6 md:col-span-3 lg:col-span-3"
         >
-          <h4 className="text-xs font-poppins font-medium tracking-[0.2em] text-primary uppercase mb-6">
+          <h3 className="text-xs font-poppins font-medium tracking-[0.2em] text-primary uppercase mb-6">
             Navigation
-          </h4>
+          </h3>
           <ul className="flex flex-col gap-2.5">
             {navItems.map((item) => (
               <li key={item.label}>
@@ -130,9 +126,9 @@ export const Footer: React.FC = () => {
           variants={footerColumnVariants}
           className="col-span-12 sm:col-span-6 md:col-span-4 lg:col-span-4"
         >
-          <h4 className="text-xs font-poppins font-medium tracking-[0.2em] text-primary uppercase mb-6">
+          <h3 className="text-xs font-poppins font-medium tracking-[0.2em] text-primary uppercase mb-6">
             Connect
-          </h4>
+          </h3>
           <div className="flex flex-col gap-4">
             <div>
               <span className="text-[10px] text-primary font-poppins uppercase block mb-1">

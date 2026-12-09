@@ -144,7 +144,7 @@ export const InteractiveEcosystem: React.FC = () => {
                       href={div.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-xs font-poppins font-semibold uppercase tracking-wider group/link"
+                      className="inline-flex items-center gap-2 min-h-[44px] py-2 -my-2 text-xs font-poppins font-semibold uppercase tracking-wider group/link"
                       style={{ color: div.accentColor }}
                     >
                       Explore Division
@@ -157,7 +157,7 @@ export const InteractiveEcosystem: React.FC = () => {
                   ) : (
                     <Link
                       href={div.href || `/group/${div.id}`}
-                      className="inline-flex items-center gap-2 text-xs font-poppins font-semibold uppercase tracking-wider group/link"
+                      className="inline-flex items-center gap-2 min-h-[44px] py-2 -my-2 text-xs font-poppins font-semibold uppercase tracking-wider group/link"
                       style={{ color: div.accentColor }}
                     >
                       Explore Division

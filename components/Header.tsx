@@ -10,7 +10,7 @@ import { AnimatePresence, motion } from "framer-motion";
 export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [logoSrc, setLogoSrc] = useState<string>("/imaxtellogo.png");
+  const [logoSrc, setLogoSrc] = useState<string>("/imaxtellogo.webp");
   const [activeSection, setActiveSection] = useState("home");
 
   // Scroll Spy logic to highlight active link
@@ -68,12 +68,12 @@ export const Header: React.FC = () => {
             {logoSrc ? (
               <div className="flex items-center justify-center">
                 <Image
-                  src={scrolled ? "/imaxtellogo.png" : "/imaxtellogo-white.png"}
+                  src={scrolled ? "/imaxtellogo.webp" : "/imaxtellogo-white.webp"}
                   alt="Imaxtel Logo"
                   width={180}
-                  height={50}
+                  height={101}
                   priority
-                  unoptimized
+                  sizes="(max-width: 768px) 120px, 160px"
                   style={{ width: "auto" }}
                   onError={handleLogoError}
                   className="h-10 xs:h-11 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
@@ -151,11 +151,11 @@ export const Header: React.FC = () => {
               <div className="flex items-center gap-3">
                 {logoSrc ? (
                   <Image
-                    src="/imaxtellogo-white.png"
+                    src="/imaxtellogo-white.webp"
                     alt="Imaxtel Logo"
                     width={150}
-                    height={40}
-                    unoptimized
+                    height={84}
+                    sizes="150px"
                     style={{ width: "auto" }}
                     onError={handleLogoError}
                     className="h-9 w-auto object-contain"

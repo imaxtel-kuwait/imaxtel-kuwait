@@ -74,12 +74,6 @@ const LOCAL_LOGOS = new Set<string>([
   "imaxclean"
 ]);
 
-// Set of local image IDs that use PNG format
-const PNG_IMAGES = new Set([
-  "group-intro-01",
-  "group-intro-02"
-]);
-
 export const PlaceholderImage: React.FC<PlaceholderImageProps> = ({
   id,
   alt,
@@ -105,8 +99,7 @@ export const PlaceholderImage: React.FC<PlaceholderImageProps> = ({
 
   const selectedRatio = ratioClasses[aspectRatio];
   const hasLocalImage = LOCAL_IMAGES.has(id);
-  const imageExt = PNG_IMAGES.has(id) ? "png" : "jpg";
-  const localImageSrc = `/assets/images/${id}.${imageExt}`;
+  const localImageSrc = `/assets/images/${id}.webp`;
   const unsplashSrc = unsplashMapping[id] || "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80";
 
   // Load local image if it exists and hasn't failed
@@ -117,9 +110,11 @@ export const PlaceholderImage: React.FC<PlaceholderImageProps> = ({
           src={localImageSrc}
           alt={alt}
           fill
-          unoptimized
+          quality={priority ? 65 : 75}
           priority={priority}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          fetchPriority={priority ? "high" : undefined}
+          loading={priority ? "eager" : "lazy"}
+          sizes={priority ? "(max-width: 768px) 100vw, 100vw" : "(max-width: 768px) 68vw, (max-width: 1200px) 45vw, 33vw"}
           onError={() => setImgError(true)}
           className="object-cover w-full h-full hover:scale-105 transition-transform duration-700 ease-out"
         />
@@ -135,8 +130,10 @@ export const PlaceholderImage: React.FC<PlaceholderImageProps> = ({
           src={unsplashSrc}
           alt={alt}
           fill
+          quality={70}
           priority={priority}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          loading={priority ? "eager" : "lazy"}
+          sizes="(max-width: 768px) 60vw, (max-width: 1200px) 45vw, 33vw"
           onError={() => setUnsplashError(true)}
           className="object-cover w-full h-full hover:scale-105 transition-transform duration-700 ease-out"
         />
@@ -198,7 +195,7 @@ export const PlaceholderLogo: React.FC<PlaceholderLogoProps> = ({
   const [imgError, setImgError] = useState(false);
   const safeId = id || "";
   const hasLocalLogo = safeId ? LOCAL_LOGOS.has(safeId) : false;
-  const logoSrc = `/assets/logos/${safeId}.png`;
+  const logoSrc = `/assets/logos/${safeId}.webp`;
 
   if (hasLocalLogo && !imgError) {
     return (
@@ -208,6 +205,8 @@ export const PlaceholderLogo: React.FC<PlaceholderLogoProps> = ({
           alt={`${name} Logo`}
           width={160}
           height={60}
+          loading="lazy"
+          sizes="160px"
           style={{ width: "auto", height: "auto" }}
           onError={() => setImgError(true)}
           className="max-h-full max-w-full object-contain"

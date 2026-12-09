@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -7,12 +7,18 @@ import { Footer } from "@/components/Footer";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
   display: "swap",
   fallback: ["system-ui", "arial", "sans-serif"],
   adjustFontFallback: false,
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#009EE2",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -153,12 +159,11 @@ export default function RootLayout({
     ]
   };
 
+  const isVercelDeployment = process.env.VERCEL === "1";
+
   return (
     <html lang="en" className={`${poppins.variable} h-full scroll-smooth`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -170,7 +175,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <Analytics />
+        {isVercelDeployment && <Analytics />}
       </body>
     </html>
   );
